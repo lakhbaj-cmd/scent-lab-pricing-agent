@@ -4,6 +4,10 @@ const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
 const SCENT_DATA = new Function(fs.readFileSync(path.join(root, "data.js"), "utf8") + "; return SCENT_DATA;")();
 const A = require(path.join(root, "agent.js"));
+// Use the latest competitor price check (Sense step), like the website does.
+const checks = JSON.parse(fs.readFileSync(path.join(root, "price_checks.json"), "utf8")).checks;
+const latest = checks[checks.length - 1];
+SCENT_DATA.products.forEach(p => { p.basePrice = p.price; p.compRef = p.comp; p.comp = latest.prices[p.id]; p.compDate = latest.date; });
 const recs = A.runAgent(SCENT_DATA.products);
 const sum = a => a.reduce((x, y) => x + y, 0);
 const ps = SCENT_DATA.products;
@@ -12,7 +16,7 @@ const today = new Date().toISOString().slice(0, 10);
 const list = (a, f) => (a.length ? a.map(f).join("\n") : "- None.");
 const md = `# Scent Lab — Weekly Pricing Briefing (${today})
 
-_Read-only report. The agent suggests; the owner approves on the website._
+_Read-only report. The agent suggests; the owner approves on the website. Competitor prices from the check on ${latest.date}._
 
 ## Headline
 - Revenue last week: **${Math.round(last).toLocaleString("en-US")} SAR** (${last >= before ? "up" : "down"} ${Math.abs(Math.round((last - before) / before * 100))}% vs the week before)
