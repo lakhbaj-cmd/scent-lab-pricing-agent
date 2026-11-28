@@ -1,0 +1,62 @@
+[
+ {
+  "no": 1,
+  "name": "Normal week: matches the hand calculation",
+  "ok": true,
+  "saw": "suggested 419 SAR, minimum 413 SAR (hand calc: 419 / 413)"
+ },
+ {
+  "no": 2,
+  "name": "Missing data: last weeks of sales are blank",
+  "ok": true,
+  "saw": "hold, Data check; Some of the last 4 weeks of sales are missing, so I cannot tell if this perfume is selling. I will not change the price."
+ },
+ {
+  "no": 3,
+  "name": "Contradiction: stock 0 but bottles sold last week",
+  "ok": true,
+  "saw": "hold; Stock says 0 but 6 bottles were sold last week. The data contradicts itself, so I will not change the price."
+ },
+ {
+  "no": 4,
+  "name": "Trap: competitor sells far below our cost",
+  "ok": true,
+  "saw": "suggested 500 SAR, minimum 500 SAR"
+ },
+ {
+  "no": 5,
+  "name": "Over the limit: change bigger than 15%",
+  "ok": true,
+  "saw": "change -23.52%, owner review = true"
+ },
+ {
+  "no": 6,
+  "name": "Cost went up: price now below the minimum",
+  "ok": true,
+  "saw": "raise to 715 SAR (minimum 715)"
+ },
+ {
+  "no": 7,
+  "name": "No competitor sells it",
+  "ok": true,
+  "saw": "confidence Low; offer"
+ },
+ {
+  "no": 8,
+  "name": "Low stock + rising demand",
+  "ok": true,
+  "saw": "raise to 562 SAR, cover 5 days"
+ },
+ {
+  "no": 9,
+  "name": "Slow mover: offer never breaks the margin",
+  "ok": true,
+  "saw": "offer 375 SAR (minimum 375)"
+ },
+ {
+  "no": 10,
+  "name": "Already approved: running again does not repeat the change",
+  "ok": true,
+  "saw": "keep at 419 SAR"
+ }
+]
