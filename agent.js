@@ -98,7 +98,13 @@ function analyseProduct(p, settings) {
   let confidence = known.length >= 3 ? "High" : known.length >= 1 ? "Medium" : "Low";
   let dataIssue = false;
 
-  if (p.stock === 0 && lastWeek > 0) {
+  const missingSales = p.sales.slice(-4).some(u => u == null || Number.isNaN(u));
+  if (missingSales) {
+    dataIssue = true; action = "hold"; rule = "Data check";
+    reason = "Some of the last 4 weeks of sales are missing, so I cannot tell if this perfume is selling. I will not change the price.";
+    checks.unshift("Fill in the missing weekly sales before running me again.");
+    confidence = "Low";
+  } else if (p.stock === 0 && lastWeek > 0) {
     dataIssue = true; action = "hold"; rule = "Data check";
     reason = `Stock says 0 but ${lastWeek} bottles were sold last week. The data contradicts itself, so I will not change the price.`;
     checks.unshift("Count the stock by hand and fix the stock number before running me again.");
@@ -120,7 +126,7 @@ function analyseProduct(p, settings) {
     if (newPrice >= p.price) { action = "keep"; reason = "Slow mover, but the price is already at the minimum. Do not discount; try a bundle or display instead."; newPrice = p.price; }
     else {
       action = "offer";
-      reason = `Stock will last ${Math.round(cover)} days (more than ${pct === s.offerBig ? s.verySlowDays : s.slowDays}). Put it on a ${Math.round(pct * 100)}% offer to move it.` +
+      reason = `${isFinite(cover) ? `Stock will last ${Math.round(cover)} days` : "No bottles sold in the last 4 weeks"} (more than ${pct === s.offerBig ? s.verySlowDays : s.slowDays}). Put it on a ${Math.round(pct * 100)}% offer to move it.` +
         (newPrice > target ? ` A full ${Math.round(pct * 100)}% would break the margin, so the offer stops at the minimum price (${floor} SAR).` : "");
     }
   } else if (lowest && lowest.price < p.price) {
