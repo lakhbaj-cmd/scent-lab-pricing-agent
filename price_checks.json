@@ -85,6 +85,92 @@
      "Sephora": 1375
     }
    }
+  },
+  {
+   "date": "2026-11-28",
+   "notes": "Guerlain L'Instant out of stock at Golden Scent (treated as not available). Sephora now lists only a small Vanilla 28 size (139 SAR), not comparable, so left out.",
+   "prices": {
+    "P01": {
+     "Golden Scent": null,
+     "Faces": 658,
+     "Sephora": 419
+    },
+    "P02": {
+     "Golden Scent": 452,
+     "Faces": 418.6,
+     "Sephora": 495
+    },
+    "P03": {
+     "Golden Scent": 401,
+     "Faces": 560,
+     "Sephora": 370
+    },
+    "P04": {
+     "Golden Scent": 277,
+     "Faces": 565,
+     "Sephora": 565
+    },
+    "P05": {
+     "Golden Scent": 630,
+     "Faces": 424,
+     "Sephora": 660
+    },
+    "P06": {
+     "Golden Scent": null,
+     "Faces": 690,
+     "Sephora": null
+    },
+    "P07": {
+     "Golden Scent": 535,
+     "Faces": null,
+     "Sephora": 535
+    },
+    "P08": {
+     "Golden Scent": 540,
+     "Faces": 540,
+     "Sephora": 540
+    },
+    "P09": {
+     "Golden Scent": 489,
+     "Faces": 350,
+     "Sephora": null
+    },
+    "P10": {
+     "Golden Scent": 342,
+     "Faces": null,
+     "Sephora": 287
+    },
+    "P11": {
+     "Golden Scent": 304,
+     "Faces": 585,
+     "Sephora": null
+    },
+    "P12": {
+     "Golden Scent": 477,
+     "Faces": 690,
+     "Sephora": 690
+    },
+    "P13": {
+     "Golden Scent": 899,
+     "Faces": null,
+     "Sephora": null
+    },
+    "P14": {
+     "Golden Scent": 605,
+     "Faces": null,
+     "Sephora": null
+    },
+    "P15": {
+     "Golden Scent": 457,
+     "Faces": 447.3,
+     "Sephora": 447
+    },
+    "P16": {
+     "Golden Scent": 944,
+     "Faces": null,
+     "Sephora": 1375
+    }
+   }
   }
  ]
 }

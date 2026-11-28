@@ -7,7 +7,7 @@
 <meta name="description" content="A decision agent that recommends perfume prices and offers for Scent Lab, with what-if analysis and owner approval.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="top">
@@ -167,6 +167,36 @@
           <li><b>User:</b> the owner of Scent Lab, who approves every change.</li>
         </ul>
       </div>
+      <div class="card">
+        <h3>Testing: 12 adversarial tests</h3>
+        <div class="tablewrap" style="margin-bottom:10px"><table>
+          <tr><th>#</th><th>Test</th><th>Result</th></tr>
+          <tr><td>1</td><td class="wrap">Normal week: price matches the hand calculation</td><td>Pass</td></tr>
+          <tr><td>2</td><td class="wrap">Missing sales weeks</td><td><b>Broke → fixed</b></td></tr>
+          <tr><td>3</td><td class="wrap">Contradiction: stock 0 but bottles sold</td><td>Pass</td></tr>
+          <tr><td>4</td><td class="wrap">Trap: competitor price below our cost</td><td>Pass</td></tr>
+          <tr><td>5</td><td class="wrap">Change bigger than 15% → owner review</td><td>Pass</td></tr>
+          <tr><td>6</td><td class="wrap">Cost went up → raise to minimum</td><td>Pass</td></tr>
+          <tr><td>7</td><td class="wrap">No competitor data → Low confidence</td><td>Pass</td></tr>
+          <tr><td>8</td><td class="wrap">Low stock + rising demand → +5%</td><td>Pass</td></tr>
+          <tr><td>9</td><td class="wrap">Slow mover offer never breaks margin</td><td>Pass</td></tr>
+          <tr><td>10</td><td class="wrap">Run again after approval → no repeat</td><td>Pass</td></tr>
+          <tr><td>11</td><td class="wrap">Wrong input (−50 SAR) refused</td><td>Pass</td></tr>
+          <tr><td>12</td><td class="wrap">Agent re-runs when a competitor price changes</td><td>Pass</td></tr>
+        </table></div>
+        <p class="muted" style="margin:0"><b>What broke:</b> blank sales weeks were read as “no sales”, so the agent gave a 15% offer. <b>Fix:</b> a data check now stops and asks for the missing sales. After the fix, 12/12 pass.</p>
+      </div>
+      <div class="card">
+        <h3>Project files</h3>
+        <ul>
+          <li><a href="data/data_dictionary.md">Data dictionary</a> (every column, unit and grain)</li>
+          <li>Data: <a href="data/products.csv">products.csv</a>, <a href="data/sales_weekly.csv">sales_weekly.csv</a>, <a href="data/costs.csv">costs.csv</a>, <a href="data/competitor_prices.csv">competitor_prices.csv</a></li>
+          <li><a href="price_checks.json">Competitor price checks</a> (19 Nov and 28 Nov 2026)</li>
+          <li><a href="agent.js">agent.js</a>: the rules and models</li>
+          <li><a href="tests/run_tests.js">Test script</a> and <a href="tests/results.json">test results</a></li>
+          <li><a href="reports/latest.md">Latest weekly briefing</a> (written every Sunday 7:00 by a scheduled job)</li>
+        </ul>
+      </div>
       <div class="card warn">
         <h3>When not to trust me</h3>
         <ul>
@@ -184,8 +214,8 @@
 
 <footer class="foot">Scent Lab is a fictional shop made for a BAIS 400 course project. Not affiliated with any brand or retailer.</footer>
 
-<script src="data.js?v=6"></script>
-<script src="agent.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="agent.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

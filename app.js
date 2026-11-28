@@ -51,7 +51,7 @@
     }).join("");
     return `<div class="answer"><b>🤖 The agent ran by itself at ${time}.</b>
       <ol class="steps">
-        <li>${res.ok ? `Checked 48 competitor prices (16 perfumes × Golden Scent, Faces, Sephora; prices from ${niceDate(res.latest.date)}): <b>${res.changes.length ? res.changes.length + " changed" : "no changes since the last check"}</b>.` : "Could not reach the price data, so it used the prices from the last check."}</li>
+        <li>${res.ok ? `Checked 48 competitor prices (16 perfumes × Golden Scent, Faces, Sephora; prices from ${niceDate(res.latest.date)}): <b>${res.changes.length ? res.changes.length + " changed" : "no changes since the last check"}</b>.${res.latest.notes ? ` <span class="muted">Note: ${esc(res.latest.notes)}</span>` : ""}` : "Could not reach the price data, so it used the prices from the last check."}</li>
         <li>Reviewed all 16 perfumes against the pricing rules.</li>
         <li>Prepared <b>${sugg} price suggestion${sugg === 1 ? "" : "s"}</b>${review ? `, ${review} flagged for your review` : ""}. <b>Your part: approve or reject below.</b></li>
       </ol></div>
