@@ -1,4 +1,4 @@
-# Scent Lab — Weekly Pricing Briefing (2026-11-28)
+# Scent Lab — Weekly Pricing Briefing (2026-11-29)
 
 _Read-only report. The agent suggests; the owner approves on the website. Competitor prices from the check on 2026-11-28._
 
