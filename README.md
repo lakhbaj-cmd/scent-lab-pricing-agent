@@ -24,7 +24,7 @@ Minimum price = cost ÷ (1 − minimum margin). Minimum margin: 20% mid-range, 3
 | Step | Evidence in this folder |
 |---|---|
 | 1. Pick the decision | `decision_brief.md` |
-| 2. Prepare the data | `data/` (one clean CSV per subject), `data/data_dictionary.md` (grain + columns), `price_checks.json`, Power BI: `powerbi/` (star-schema data, `POWERBI_GUIDE.md`, dashboard `.pbix`). Synthetic data declared below |
+| 2. Prepare the data | `data/` (one clean CSV per subject), `data/data_dictionary.md` (grain + columns), `price_checks.json`, Power BI: `powerbi/` (star-schema data, `POWERBI_GUIDE.md`, dashboard picture `powerbi/dashboard.png`; the live report "Scent Lab Dashboard" is in the owner's Power BI workspace). Synthetic data declared below |
 | 3. Write the rules | `SKILL.md` (role, inputs, decision logic in numbers, output format, escalation) |
 | 4. Build the agent | the website (`index.html`, `app.js`, `agent.js`): recommendation, reasoning, numbers used, confidence, what to check |
 | 5. Add what-if | `models/scent_lab_whatif_model.xlsx` (Inputs, Data, Calculations, Outputs sheets + saved Scenarios + Goal Seek), the same what-if live on the website's What-if tab |
