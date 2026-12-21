@@ -1,0 +1,17 @@
+product_id,today_price,suggested_price,change_pct,action,rule,confidence,owner_review,days_of_stock,minimum_price
+P01,450,419,-6.89,lower,Rule 4 · Competitor is cheaper,Medium,No,29,413
+P02,455,418,-8.13,lower,Rule 4 · Competitor is cheaper,High,No,37,375
+P03,530,500,-5.66,lower,Rule 4 · Competitor is cheaper,High,No,27,500
+P04,540,413,-23.52,lower,Rule 4 · Competitor is cheaper,High,Yes,47,413
+P05,460,424,-7.83,lower,Rule 4 · Competitor is cheaper,High,No,29,400
+P06,420,375,-10.71,offer,Rule 3 · Slow mover offer (15%),Medium,No,373,375
+P07,535,562,5.05,raise,"Rule 2 · High demand, low stock",Medium,No,5,500
+P08,560,540,-3.57,lower,Rule 4 · Competitor is cheaper,High,No,26,525
+P09,410,375,-8.54,lower,Rule 4 · Competitor is cheaper,Medium,No,35,375
+P10,390,325,-16.67,lower,Rule 4 · Competitor is cheaper,Medium,Yes,34,325
+P11,420,420,0,hold,Data check,Low,Yes,0,350
+P12,690,715,3.62,raise,Rule 1 · Protect the margin (cost went up),High,No,36,715
+P13,899,764,-15.02,offer,Rule 3 · Slow mover offer (15%),Medium,No,980,743
+P14,560,504,-10,offer,Rule 3 · Slow mover offer (10%),Medium,No,70,472
+P15,520,447,-14.04,lower,Rule 4 · Competitor is cheaper,High,No,29,438
+P16,1290,1355,5.04,raise,"Rule 2 · High demand, low stock",Medium,No,10,1143
