@@ -20,30 +20,31 @@ A BAIS 400 (Decision Support Systems) project. Scent Lab is a **fictional** perf
 
 Minimum price = cost ÷ (1 − minimum margin). Minimum margin: 20% mid-range, 30% luxury. Changes over 15% are flagged for owner review.
 
-## Files
+## Project checklist → where the evidence is
+| Step | Evidence in this folder |
+|---|---|
+| 1. Pick the decision | `decision_brief.md` |
+| 2. Prepare the data | `data/` (one clean CSV per subject), `data/data_dictionary.md` (grain + columns), `price_checks.json`, Power BI: `powerbi/` (star-schema data, `POWERBI_GUIDE.md`, dashboard `.pbix`). Synthetic data declared below |
+| 3. Write the rules | `SKILL.md` (role, inputs, decision logic in numbers, output format, escalation) |
+| 4. Build the agent | the website (`index.html`, `app.js`, `agent.js`): recommendation, reasoning, numbers used, confidence, what to check |
+| 5. Add what-if | `models/scent_lab_whatif_model.xlsx` (Inputs, Data, Calculations, Outputs sheets + saved Scenarios + Goal Seek), the same what-if live on the website's What-if tab |
+| 6. Automate | Level 1: `.github/workflows/weekly-briefing.yml` writes `reports/` every Sunday 07:00. Level 2: every price waits for owner approval on the website |
+| 7. Test and hand over | `TEST_LOG.md` (12 tests), `tests/`, `user_guide.md` (incl. "When not to trust me" and the owner feedback form) |
+
+## Other files
 | File | What it is |
 |---|---|
-| `SKILL.md` | The skill file: role, inputs, rules, output format, escalation |
-| `decision_brief.md` | The decision brief |
-| `TEST_LOG.md` | 12 adversarial tests, what broke, what changed |
-| `index.html`, `style.css`, `app.js` | The website (interface) |
 | `store.html` | The Scent Lab store (approved prices go live here) |
-| `price_checks.json` | Competitor price checks (19 Nov, 28 Nov 2026) |
-| `tests/` | Automatic tests and results |
-| `agent.js` | The rules and models (knowledge + model base) |
-| `data.js` | The data the website reads (made by `build_data.py`) |
-| `data/` | Clean CSV files and `data_dictionary.md` (data package) |
-| `build_data.py` | Builds the data files (ETL step) |
-| `scripts/weekly-briefing.js` | Writes the weekly report |
-| `.github/workflows/weekly-briefing.yml` | Runs the report every Sunday 07:00 Saudi time |
-| `reports/` | The weekly reports |
+| `data.js`, `build_data.py` | The data the website reads, and the script that builds it (ETL) |
+| `models/build_whatif_model.py`, `models/saved_scenarios.json` | Builds the Excel model; the saved scenario answers |
+| `powerbi/build_powerbi_data.js` | Builds the Power BI tables |
+| `scripts/weekly-briefing.js`, `reports/` | The weekly briefing and its reports |
 
 ## Data
 Sales, stock and costs are **simulated**. Competitor prices are real listed prices from Golden Scent, Faces and Sephora (Saudi Arabia), checked on 19 Nov and 28 Nov 2026. Bottle sizes may differ between sites.
 
-## NOT BUILT
-- **Power BI dashboard:** not built. The website's Dashboard tab is the BI view (KPIs, weekly revenue trend, items needing attention).
-- **Excel what-if model:** not built. The what-if, scenarios and goal seek are built in JavaScript inside `agent.js` (inputs → calculations → outputs) and run on the website.
+## Limits
 - **Live price scraping:** not built. Competitor prices are checked on the sites and saved as dated checks in `price_checks.json`; the agent reads the latest check each time it runs.
+- **Level 3 (acting without approval):** not used. Every price change needs the owner's approval.
 
 Not affiliated with any brand or retailer.

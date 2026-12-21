@@ -56,4 +56,6 @@ Sales, stock and costs are **simulated** (Scent Lab is not a real shop). Competi
 
 Every answer shows worst (demand −20%), most likely, and best (+20%) case.
 
+The what-if model is in `models/scent_lab_whatif_model.xlsx` (Inputs → Data → Calculations → Outputs, plus saved Scenarios and Goal Seek). The same what-if runs live on the website's What-if tab, with the same numbers.
+
 Website: https://lakhbaj-cmd.github.io/scent-lab-pricing-agent/

@@ -7,7 +7,7 @@
 <meta name="description" content="A decision agent that recommends perfume prices and offers for Scent Lab, with what-if analysis and owner approval.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="top">
@@ -113,6 +113,16 @@
     </div>
     <div class="card inputs" id="scInputs"></div>
     <div id="scOut"></div>
+    <div class="card" style="margin-top:20px">
+      <h3>Saved scenario answers</h3>
+      <p class="muted" style="margin-top:0">These questions were run through the Excel what-if model, which uses the same rules as this page. Numbers are expected profit for the next 4 weeks, in SAR: keeping today's prices → following the agent. Try any of them live with the buttons above.</p>
+      <div class="tablewrap"><table>
+        <tr><th>Question</th><th class="num">Worst case (−20%)</th><th class="num">Most likely</th><th class="num">Best case (+20%)</th><th>What the agent changes</th></tr>
+        <tr><td class="wrap"><b>Normal week (no change)</b></td><td class="num">27,173 → <b>28,505</b></td><td class="num">33,274 → <b>34,833</b></td><td class="num">39,375 → <b>41,161</b></td><td class="wrap">Same advice as a normal week</td></tr><tr><td class="wrap"><b>Golden Scent drops prices 10%</b></td><td class="num">24,504 → <b>26,826</b></td><td class="num">29,938 → <b>32,735</b></td><td class="num">35,371 → <b>38,643</b></td><td class="wrap">La Vie Est Belle Eau de Parfum → 406, Bleu de Chanel Eau de Parfum → 525, Born in Roma Donna Eau de Parfum → 438</td></tr><tr><td class="wrap"><b>All competitors drop prices 10%</b></td><td class="num">20,700 → <b>21,580</b></td><td class="num">25,182 → <b>26,177</b></td><td class="num">29,664 → <b>30,774</b></td><td class="wrap">5 perfumes get a new price</td></tr><tr><td class="wrap"><b>Supplier costs go up 15%</b></td><td class="num">18,126 → <b>18,658</b></td><td class="num">22,176 → <b>22,756</b></td><td class="num">26,225 → <b>26,853</b></td><td class="wrap">15 perfumes get a new price</td></tr><tr><td class="wrap"><b>Ramadan: demand +40%</b></td><td class="num">36,934 → <b>39,102</b></td><td class="num">45,476 → <b>48,079</b></td><td class="num">54,017 → <b>57,056</b></td><td class="wrap">Vanilla 28 Eau de Parfum → 560</td></tr><tr><td class="wrap"><b>Mid-range minimum margin 15%</b></td><td class="num">27,173 → <b>27,538</b></td><td class="num">33,274 → <b>33,624</b></td><td class="num">39,375 → <b>39,711</b></td><td class="wrap">5 perfumes get a new price</td></tr>
+      </table></div>
+      <p style="margin-bottom:0"><a class="btn primary" href="models/scent_lab_whatif_model.xlsx" download>⬇ Download the Excel what-if model</a>
+      <span class="muted">Sheets: Inputs → Data → Calculations → Outputs, plus Scenarios and Goal Seek.</span></p>
+    </div>
   </section>
 
   <!-- BRIEFING -->
@@ -193,6 +203,9 @@
           <li>Data: <a href="data/products.csv">products.csv</a>, <a href="data/sales_weekly.csv">sales_weekly.csv</a>, <a href="data/costs.csv">costs.csv</a>, <a href="data/competitor_prices.csv">competitor_prices.csv</a></li>
           <li><a href="price_checks.json">Competitor price checks</a> (19 Nov and 28 Nov 2026)</li>
           <li><a href="agent.js">agent.js</a>: the rules and models</li>
+          <li><a href="models/scent_lab_whatif_model.xlsx">Excel what-if model</a> (inputs, calculations, outputs, saved scenarios, goal seek)</li>
+          <li><a href="powerbi/POWERBI_GUIDE.md">Power BI dashboard</a> and its <a href="powerbi/scent_lab_powerbi_data.xlsx">data (star schema)</a></li>
+          <li><a href="SKILL.md">SKILL.md</a>, <a href="decision_brief.md">Decision brief</a>, <a href="TEST_LOG.md">Test log</a>, <a href="user_guide.md">User guide + owner feedback form</a></li>
           <li><a href="tests/run_tests.js">Test script</a> and <a href="tests/results.json">test results</a></li>
           <li><a href="reports/latest.md">Latest weekly briefing</a> (written every Sunday 7:00 by a scheduled job)</li>
         </ul>
@@ -214,8 +227,8 @@
 
 <footer class="foot">Scent Lab is a fictional shop made for a BAIS 400 course project. Not affiliated with any brand or retailer.</footer>
 
-<script src="data.js?v=7"></script>
-<script src="agent.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="data.js?v=8"></script>
+<script src="agent.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
