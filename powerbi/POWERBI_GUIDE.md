@@ -55,7 +55,9 @@ Drill-down example: if revenue falls, click the falling week on the line chart. 
 2. In **Model view**, check the 4 relationships above. Drag a line between the columns if one is missing.
 3. Go to **Home → New measure** and paste each measure above.
 4. Build the page with the visuals listed above.
-5. Save it as `powerbi/scent_lab_dashboard.pbix`. Also export a picture of the page as `powerbi/dashboard.png`.
+5. Save it. (Done: built in Power BI on the web, report "Scent Lab Dashboard" on model "Scent Lab Model". Picture of the page: `powerbi/dashboard.png`.)
+
+![Scent Lab dashboard](dashboard.png)
 
 **No Windows? Use Power BI on the web** at app.powerbi.com, signed in with your university Microsoft account:
 1. Go to **My workspace → New → Upload a file** and upload `scent_lab_powerbi_data.xlsx`.
